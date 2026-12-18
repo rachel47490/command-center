@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Project Command Center</title>
+<meta name="description" content="Internal agency dashboard: tasks, a searchable resource library and a newsletter sign-up in one place.">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">CC</span>
+      <div>
+        <p class="eyebrow">Studio operations</p>
+        <h1>Project Command Center</h1>
+        <p>Everything your team needs to keep projects moving.</p>
+      </div>
+    </div>
+    <ul class="stats" aria-label="Summary">
+      <li><b id="s-open">0</b><span>Open tasks</span></li>
+      <li><b id="s-res">0</b><span>Resources shown</span></li>
+      <li><b id="s-subs">0</b><span>Subscribers</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <div class="wrap layout">
+    <!-- Tasks -->
+    <section class="panel" aria-labelledby="t-h">
+      <div class="head">
+        <div class="section-heading"><span class="eyebrow">Workflow</span><h2 id="t-h">Tasks</h2></div>
+        <small class="counter" id="t-count"></small>
+      </div>
+      <div class="row">
+        <input type="text" id="t-in" placeholder="Add a task and press Enter" maxlength="120" aria-label="New task" autocomplete="off">
+        <button class="btn" id="t-add" type="button">Add task</button>
+      </div>
+      <div class="chips" role="group" aria-label="Filter tasks">
+        <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-f="open" aria-pressed="false">Open</button>
+        <button class="chip" type="button" data-f="done" aria-pressed="false">Done</button>
+      </div>
+      <ul class="list" id="t-list"></ul>
+      <div class="foot"><span id="t-note" role="status" aria-live="polite"></span><button type="button" id="t-clear">Clear completed</button></div>
+    </section>
+
+    <div class="col">
+      <!-- Resources -->
+      <section class="panel" aria-labelledby="r-h">
+        <div class="head">
+          <div class="section-heading"><span class="eyebrow">Knowledge base</span><h2 id="r-h">Resource finder</h2></div>
+          <small class="shortcut-hint"><kbd>/</kbd> to search</small>
+        </div>
+        <input type="search" id="r-q" placeholder="Search templates, guides and recipes" aria-label="Search resources" autocomplete="off">
+        <div class="chips" role="group" aria-label="Filter by type">
+          <button class="chip" type="button" data-t="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-t="Template" aria-pressed="false">Templates</button>
+          <button class="chip" type="button" data-t="Guide" aria-pressed="false">Guides</button>
+          <button class="chip" type="button" data-t="Recipe" aria-pressed="false">Recipes</button>
+        </div>
+        <p class="hint" id="r-count" role="status" aria-live="polite"></p>
+        <ul class="res" id="r-list"></ul>
+      </section>
+
+      <!-- Newsletter -->
+      <section class="panel" aria-labelledby="n-h">
+        <div class="head">
+          <div class="section-heading"><span class="eyebrow">Team updates</span><h2 id="n-h">Newsletter</h2></div>
+        </div>
+        <form id="n-form" novalidate>
+          <div class="field">
+            <label for="n-email">Work email</label>
+            <input type="email" id="n-email" autocomplete="email" inputmode="email" aria-describedby="n-email-m">
+            <p class="msg" id="n-email-m"></p>
+          </div>
+          <div class="field">
+            <label class="consent"><input type="checkbox" id="n-ok" aria-describedby="n-ok-m"><span>I agree to receive the weekly team newsletter.</span></label>
+            <p class="msg" id="n-ok-m"></p>
+          </div>
+          <button class="btn" type="submit">Subscribe to updates</button>
+          <p class="status" id="n-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="hint">Demo only: sign-ups are saved in this browser, not sent anywhere.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap"><span>PROJECT COMMAND CENTER</span><span>Internal studio workspace</span></div>
+</footer>
+</body>
+</html>
